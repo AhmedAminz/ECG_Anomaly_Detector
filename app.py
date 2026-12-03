@@ -286,12 +286,11 @@ with col_audio2:
 
 # ---------------- TABS INTERFACE ----------------
 
-tab_wave, tab_filter, tab_hrv, tab_ml, tab_docs = st.tabs([
+tab_wave, tab_filter, tab_hrv, tab_ml = st.tabs([
     "📈 1. Waveforms & R-Peaks",
     "🎛️ 2. Filter & Spectrum (Lab 3)",
     "📊 3. HRV & Features (Lab 4)",
     "🤖 4. ML Classifier (Lab 4)",
-    "📚 5. Lab Foundations Guide",
 ])
 
 # ----- TAB 1: WAVEFORMS & R-PEAKS -----
@@ -493,24 +492,3 @@ with tab_ml:
         st.bar_chart(prob_df.set_index("Cardiac Condition"))
 
 
-# ----- TAB 5: LAB FOUNDATIONS GUIDE -----
-with tab_docs:
-    st.subheader("📚 Mapping to Course Labs")
-    
-    st.markdown(
-        r"""
-        This project integrates the theoretical and practical foundations taught across the 4 DSP course labs:
-        
-        | Lab Module | Lab Topics Covered | Project Implementation |
-        | :--- | :--- | :--- |
-        | **[Lab 1: Signal Fundamentals](file:///home/amin/My%20folders/University files/DSP/Section/Lab_1_DSP.ipynb)** | Continuous vs. Discrete signals, mathematical definition $x[n] = x(n T_s)$, amplitude and sampling interval. | High-fidelity representation of continuous cardiac potentials converted into discrete 360 Hz arrays. |
-        | **[Lab 2: Sampling & Noise](file:///home/amin/My%20folders/University files/DSP/Section/Lab2_DSP_Sampling_and_Noise.ipynb)** | Nyquist theorem, aliasing, noise types (Gaussian, low-frequency drift, harmonics), SNR calculation, MSE/RMSE metrics. | Modular noise generator simulating baseline drift (<0.5 Hz), 50/60 Hz powerline hum, and AWGN; rigorous $\Delta\text{SNR}$ metrics. |
-        | **[Lab 3: Digital Filters](file:///home/amin/My%20folders/University files/DSP/Section/Lab%203_Digital_Filters.ipynb)** | Butterworth filter design (`butter`), Second-Order Sections (`sos`), zero-phase filtering (`sosfiltfilt`), Notch filters, Welch PSD. | Clinical zero-phase IIR bandpass (0.5–45 Hz) preventing phase distortion of R-peaks; IIR notch (50/60 Hz) powerline suppression. |
-        | **[Lab 4: Time-Frequency Features](file:///home/amin/My%20folders/University files/DSP/Section/DSP_Lab%204_Time_Frequency_Features.ipynb)** | Time-domain features (RMS, ZCR), Frequency features (FFT, Dominant Freq, Centroid), Decision Tree classification. | Algorithmic Pan-Tompkins QRS detector, RR intervals, Heart Rate Variability (RMSSD, SDNN), spectral centroid, and Decision Tree classifier. |
-        """
-    )
-    
-    st.info(
-        "💡 **Presentation Tip**: For your live presentation, demonstrate the **Noise Contamination** sliders in the sidebar, "
-        "show the dramatic **SNR gain (+18 dB)** in Tab 1, and show how the **Decision Tree Feature Importance** in Tab 4 aligns with clinical intuition (BPM separates tachycardia/bradycardia, while RMSSD isolates arrhythmia)."
-    )
