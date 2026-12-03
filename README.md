@@ -20,7 +20,7 @@ A comprehensive, lightweight biomedical Digital Signal Processing (DSP) and Mach
 ## 📂 Project Structure
 
 ```text
-/home/amin/My folders/University files/DSP/ECG_Anomaly_Detector/
+/home/amin/My_folders/University files/DSP/ECG_Anomaly_Detector/
 ├── CardioDSP_End_to_End_Master_Walkthrough.ipynb  # 📓 All-in-one Master Narrative Notebook
 ├── app.py                      # Interactive Streamlit dashboard
 ├── run_app.sh                  # One-click execution shell script
@@ -56,10 +56,10 @@ A comprehensive, lightweight biomedical Digital Signal Processing (DSP) and Mach
 
 | Course Lab | Theoretical Concept | Project Implementation |
 | :--- | :--- | :--- |
-| **[Lab 1: Signal Fundamentals](file:///home/amin/My%20folders/University%20files/DSP/Section/Lab_1_DSP.ipynb)** | Continuous vs. Discrete signals, sampling period $T_s$, amplitude scaling. | Calibrated millivolt ECG arrays ($f_s = 360\text{ Hz}$, $T_s = 2.78\text{ ms}$). |
-| **[Lab 2: Sampling & Noise](file:///home/amin/My%20folders/University%20files/DSP/Section/Lab2_DSP_Sampling_and_Noise.ipynb)** | Nyquist theorem, aliasing, noise types, SNR in dB, MSE and RMSE. | Contamination simulator (drift, 50 Hz hum, AWGN), rigorous $\Delta\text{SNR}$ evaluation. |
-| **[Lab 3: Digital Filters](file:///home/amin/My%20folders/University%20files/DSP/Section/Lab%203_Digital_Filters.ipynb)** | Butterworth filters, SOS stability, `sosfiltfilt` zero-phase filtering, notch filters. | Zero-phase IIR bandpass (0.5–45 Hz) eliminating phase delay, IIR notch, and Welch PSD. |
-| **[Lab 4: Time-Frequency ML](file:///home/amin/My%20folders/University%20files/DSP/Section/DSP_Lab%204_Time_Frequency_Features.ipynb)** | RMS, ZCR, dominant frequency, spectral centroid, Decision Tree classification. | Pan-Tompkins QRS detector, RR tachogram, RMSSD, Decision Tree classifier & confusion matrix. |
+| **[Lab 1: Signal Fundamentals](file:///home/amin/My_folders/University%20files/DSP/Section/Lab_1_DSP.ipynb)** | Continuous vs. Discrete signals, sampling period $T_s$, amplitude scaling. | Calibrated millivolt ECG arrays ($f_s = 360\text{ Hz}$, $T_s = 2.78\text{ ms}$). |
+| **[Lab 2: Sampling & Noise](file:///home/amin/My_folders/University%20files/DSP/Section/Lab2_DSP_Sampling_and_Noise.ipynb)** | Nyquist theorem, aliasing, noise types, SNR in dB, MSE and RMSE. | Contamination simulator (drift, 50 Hz hum, AWGN), rigorous $\Delta\text{SNR}$ evaluation. |
+| **[Lab 3: Digital Filters](file:///home/amin/My_folders/University%20files/DSP/Section/Lab%203_Digital_Filters.ipynb)** | Butterworth filters, SOS stability, `sosfiltfilt` zero-phase filtering, notch filters. | Zero-phase IIR bandpass (0.5–45 Hz) eliminating phase delay, IIR notch, and Welch PSD. |
+| **[Lab 4: Time-Frequency ML](file:///home/amin/My_folders/University%20files/DSP/Section/DSP_Lab%204_Time_Frequency_Features.ipynb)** | RMS, ZCR, dominant frequency, spectral centroid, Decision Tree classification. | Pan-Tompkins QRS detector, RR tachogram, RMSSD, Decision Tree classifier & confusion matrix. |
 
 ---
 
@@ -69,7 +69,7 @@ A comprehensive, lightweight biomedical Digital Signal Processing (DSP) and Mach
 Run the provided launcher script (uses the preconfigured `ml_dl` environment):
 
 ```bash
-cd "/home/amin/My folders/University files/DSP/ECG_Anomaly_Detector"
+cd "/home/amin/My_folders/University files/DSP/ECG_Anomaly_Detector"
 ./run_app.sh
 ```
 
@@ -93,7 +93,7 @@ If you update the proposal specifications, rebuild the PDF with:
 ```bash
 /home/amin/miniconda3/envs/ml_dl/bin/python docs/generate_pdf.py
 ```
-The output document will be saved to [`docs/PROJECT_PLANNING.pdf`](file:///home/amin/My%20folders/University%20files/DSP/ECG_Anomaly_Detector/docs/PROJECT_PLANNING.pdf).
+The output document will be saved to [`docs/PROJECT_PLANNING.pdf`](file:///home/amin/My_folders/University%20files/DSP/ECG_Anomaly_Detector/docs/PROJECT_PLANNING.pdf).
 
 ---
 
