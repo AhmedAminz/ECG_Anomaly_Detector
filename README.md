@@ -20,7 +20,7 @@ A comprehensive, lightweight biomedical Digital Signal Processing (DSP) and Mach
 ## 📂 Project Structure
 
 ```text
-/home/amin/My_folders/University files/DSP/ECG_Anomaly_Detector/
+ECG_Anomaly_Detector/
 ├── CardioDSP_End_to_End_Master_Walkthrough.ipynb  # 📓 All-in-one Master Narrative Notebook
 ├── app.py                      # Interactive Streamlit dashboard
 ├── run_app.sh                  # One-click execution shell script
@@ -56,26 +56,25 @@ A comprehensive, lightweight biomedical Digital Signal Processing (DSP) and Mach
 
 | Course Lab | Theoretical Concept | Project Implementation |
 | :--- | :--- | :--- |
-| **[Lab 1: Signal Fundamentals](file:///home/amin/My_folders/University%20files/DSP/Section/Lab_1_DSP.ipynb)** | Continuous vs. Discrete signals, sampling period $T_s$, amplitude scaling. | Calibrated millivolt ECG arrays ($f_s = 360\text{ Hz}$, $T_s = 2.78\text{ ms}$). |
-| **[Lab 2: Sampling & Noise](file:///home/amin/My_folders/University%20files/DSP/Section/Lab2_DSP_Sampling_and_Noise.ipynb)** | Nyquist theorem, aliasing, noise types, SNR in dB, MSE and RMSE. | Contamination simulator (drift, 50 Hz hum, AWGN), rigorous $\Delta\text{SNR}$ evaluation. |
-| **[Lab 3: Digital Filters](file:///home/amin/My_folders/University%20files/DSP/Section/Lab%203_Digital_Filters.ipynb)** | Butterworth filters, SOS stability, `sosfiltfilt` zero-phase filtering, notch filters. | Zero-phase IIR bandpass (0.5–45 Hz) eliminating phase delay, IIR notch, and Welch PSD. |
-| **[Lab 4: Time-Frequency ML](file:///home/amin/My_folders/University%20files/DSP/Section/DSP_Lab%204_Time_Frequency_Features.ipynb)** | RMS, ZCR, dominant frequency, spectral centroid, Decision Tree classification. | Pan-Tompkins QRS detector, RR tachogram, RMSSD, Decision Tree classifier & confusion matrix. |
+| **Lab 1: Signal Fundamentals** | Continuous vs. Discrete signals, sampling period $T_s$, amplitude scaling. | Calibrated millivolt ECG arrays ($f_s = 360\text{ Hz}$, $T_s = 2.78\text{ ms}$). |
+| **Lab 2: Sampling & Noise** | Nyquist theorem, aliasing, noise types, SNR in dB, MSE and RMSE. | Contamination simulator (drift, 50 Hz hum, AWGN), rigorous $\Delta\text{SNR}$ evaluation. |
+| **Lab 3: Digital Filters** | Butterworth filters, SOS stability, `sosfiltfilt` zero-phase filtering, notch filters. | Zero-phase IIR bandpass (0.5–45 Hz) eliminating phase delay, IIR notch, and Welch PSD. |
+| **Lab 4: Time-Frequency ML** | RMS, ZCR, dominant frequency, spectral centroid, Decision Tree classification. | Pan-Tompkins QRS detector, RR tachogram, RMSSD, Decision Tree classifier & confusion matrix. |
 
 ---
 
 ## 🚀 Quick Start Guide
 
 ### 1. Launch the Interactive Dashboard
-Run the provided launcher script (uses the preconfigured `ml_dl` environment):
+Run the provided launcher script:
 
 ```bash
-cd "/home/amin/My_folders/University files/DSP/ECG_Anomaly_Detector"
 ./run_app.sh
 ```
 
-Or run via streamlit directly:
+Or run via Streamlit directly:
 ```bash
-/home/amin/miniconda3/envs/ml_dl/bin/streamlit run app.py
+streamlit run app.py
 ```
 
 The application will open in your browser at `http://localhost:8501`.
@@ -84,42 +83,13 @@ The application will open in your browser at `http://localhost:8501`.
 Verify that all mathematical transformations and pipelines pass:
 
 ```bash
-/home/amin/miniconda3/envs/ml_dl/bin/python tests/test_pipeline.py
+python tests/test_pipeline.py
 ```
 
 ### 3. Rebuild the Project Planning PDF
 If you update the proposal specifications, rebuild the PDF with:
 
 ```bash
-/home/amin/miniconda3/envs/ml_dl/bin/python docs/generate_pdf.py
+python docs/generate_pdf.py
 ```
-The output document will be saved to [`docs/PROJECT_PLANNING.pdf`](file:///home/amin/My_folders/University%20files/DSP/ECG_Anomaly_Detector/docs/PROJECT_PLANNING.pdf).
-
----
-
-## 🎤 Presentation & Live Demonstration Protocol
-
-When presenting to professors or evaluators, follow this recommended walkthrough:
-
-1. **Demonstrate the Problem (Pre-Filter):**
-   - In the sidebar, select **Normal Sinus Rhythm (Real MIT-BIH)**.
-   - Enable **Noise Contamination** with baseline drift ($0.35$), powerline hum ($0.15$), and EMG noise ($0.08$).
-   - Point out how baseline wander and 50 Hz hum obscure the diagnostic features in the raw waveform.
-
-2. **Demonstrate the DSP Signal Rescue:**
-   - In Tab 1, show the **+18 dB SNR Improvement** and how the zero-phase blue filtered trace recovers the clean reference without any phase or time delay.
-   - Explain why `sosfiltfilt` is mandatory: standard causal filters shift R-peaks, corrupting interval timing.
-
-3. **Verify in the Frequency Domain (Tab 2):**
-   - Open Tab 2 to display the **Welch Power Spectral Density**.
-   - Show the sharp cancellation notch at 50 Hz and the attenuation of frequencies below 0.5 Hz and above 45 Hz.
-
-4. **Play the Audio Sonification:**
-   - Click play on the **Heartbeat Sonification** player above the tabs.
-   - The audience will audibly hear steady beeps aligned with the detected QRS complexes.
-
-5. **Trigger Arrhythmia & Machine Learning (Tabs 3 & 4):**
-   - Switch the sidebar to **Cardiac Arrhythmia / PVCs (Synthetic)** or **Ventricular Arrhythmia (Real)**.
-   - Observe the diagnostic triage status instantly switch from green to red (**Cardiac Arrhythmia**).
-   - In Tab 3, point out the erratic RR-interval tachogram and elevated RMSSD ($>200\text{ ms}$).
-   - In Tab 4, show the Decision Tree classification and explain why **BPM** and **RMSSD** hold the highest Gini feature importance.
+The output document will be saved to [`docs/PROJECT_PLANNING.pdf`](docs/PROJECT_PLANNING.pdf).
