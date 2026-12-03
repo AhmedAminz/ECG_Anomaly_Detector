@@ -93,3 +93,20 @@ If you update the proposal specifications, rebuild the PDF with:
 python docs/generate_pdf.py
 ```
 The output document will be saved to [`docs/PROJECT_PLANNING.pdf`](docs/PROJECT_PLANNING.pdf).
+
+---
+
+## 📊 ML Evaluation Scores
+
+Evaluated on the 4-class synthetic cohort (`build_training_cohort(samples_per_class=35, seed=42)`, 75/25 stratified train/test split, `DecisionTreeClassifier(max_depth=4, random_state=42)`):
+
+- **Train Accuracy:** `100.0%` (`1.0000`)
+- **Test Accuracy:** `100.0%` (`1.0000`)
+
+| Class | Precision | Recall | F1-Score | Support |
+| :--- | :---: | :---: | :---: | :---: |
+| **Normal Sinus Rhythm** | 1.00 | 1.00 | 1.00 | 9 |
+| **Sinus Bradycardia** | 1.00 | 1.00 | 1.00 | 8 |
+| **Sinus Tachycardia** | 1.00 | 1.00 | 1.00 | 9 |
+| **Cardiac Arrhythmia** | 1.00 | 1.00 | 1.00 | 9 |
+| **Macro / Weighted Avg** | **1.00** | **1.00** | **1.00** | **35** |
